@@ -38,9 +38,9 @@ python -m http.server 8000
 
 ## Publish with GitHub Pages
 
-1. Push this repository to GitHub.
-2. Go to **Settings → Pages** and choose **Deploy from a branch**, with `main` and `/ (root)`.
-3. The site goes live at `https://<username>.github.io/<repo>/`. If the repo is named `<username>.github.io`, it's at the root instead.
+Live at **https://navaking.github.io/giovanni-site/**.
+
+Every push to `main` redeploys the site automatically through `.github/workflows/pages.yml`. **Settings → Pages** is set to **GitHub Actions**. To redeploy without pushing, run the workflow from the **Actions** tab. `.nojekyll` makes Pages serve the files exactly as they are.
 
 ## Photos
 

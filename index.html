@@ -95,17 +95,19 @@ section{padding:36px 0}
 .form label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}
 textarea{min-height:96px;resize:vertical}
 .output{white-space:pre-wrap;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:14px;min-height:90px}
-.github{background:var(--amber-bg);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
-.github h3{font-size:18px}
-.github p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.github ol{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.reach{background:var(--amber-bg);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.reach h3{font-size:18px}
+.reach p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.reach .reach-out{color:var(--ink);font-weight:600;font-size:16px}
+.reach-out a{font-weight:700}
+.reach-actions{display:flex;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px}
 @media(max-width:820px){
   .hero-grid,.split,.calc,.spotlight{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .price-strip{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
-  .github{grid-template-columns:1fr}
+  .reach{grid-template-columns:1fr}
   .topnav-inner{flex-wrap:nowrap;padding:8px 0}
   .logo{font-size:18px}
   .navlinks{flex-wrap:nowrap;gap:0}
@@ -235,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 </section>
 
 <section class="wrap" id="contact">
-  <div class="sec-head"><h2>Get in touch</h2><p>Tell me what you need — a pickup or a project. This builds a ready-to-send message you can copy and paste into WhatsApp, email, or any chat.</p></div>
+  <div class="sec-head"><h2>Get in touch</h2><p>Tell me what you need — a pickup or a project. This builds a ready-to-send message: send it straight to me as a text or an email, or copy it into any chat.</p></div>
   <div class="form">
     <div class="form-grid">
       <div>
@@ -247,16 +249,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
       <div><label for="inqWeight">Approx. weight (kg, for pickups)</label><input id="inqWeight" type="number" min="0" step="0.5" placeholder="e.g. 8"></div>
       <div class="full"><label for="inqDetails">Details</label><textarea id="inqDetails" placeholder="Address / neighbourhood for a pickup, or a short description of the app or website you want built…"></textarea></div>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="btn btn-teal" id="buildMsg" type="button">Build my message</button><button class="btn btn-outline" id="copyMsg" type="button">Copy message</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="btn btn-teal" id="buildMsg" type="button">Build my message</button><button class="btn btn-outline" id="copyMsg" type="button">Copy message</button><button class="btn btn-outline" id="textMsg" type="button">Send as text</button><button class="btn btn-outline" id="emailMsg" type="button">Send as email</button></div>
     <div class="output" id="msgOutput">Your message will appear here…</div>
     <p id="copyStatus" style="font-size:13px;color:var(--muted);margin:8px 0 0"></p>
   </div>
 
-  <div style="margin-top:18px" class="github">
-    <div style="font-size:32px">🐙</div>
-    <div><h3>Want this site on your GitHub?</h3><p>This page is a single static site — perfect for free GitHub Pages hosting.</p>
-    <ol><li>Create a repo named <strong>your-username.github.io</strong></li><li>Add this <strong>index.html</strong> + the <strong>assets/</strong> folder</li><li>Settings → Pages → Deploy from main branch — you're live</li></ol></div>
-    <a class="btn btn-dark" href="https://docs.github.com/en/pages/getting-started-with-github-pages" target="_blank" rel="noopener">GitHub Pages guide ↗</a>
+  <div style="margin-top:18px" class="reach">
+    <div style="font-size:32px" aria-hidden="true">📱</div>
+    <div><h3>Reach Giovanni directly</h3><p>Prefer to call, text or email? Tap to show my number or email address.</p>
+      <p class="reach-out" id="reachOut" aria-live="polite"></p>
+      <noscript><p>Phone: nine five four, three zero nine, six eight two eight<br>Email: ngiovannie [at] outlook [dot] com</p></noscript></div>
+    <div class="reach-actions"><button class="btn btn-dark" type="button" data-reveal="phone">Show phone</button><button class="btn btn-dark" type="button" data-reveal="email">Show email</button></div>
   </div>
 </section>
 </main>
@@ -301,6 +304,30 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     else{ status.textContent='Long-press the message above to copy it.'; }
   });
   document.querySelectorAll('[data-set-type]').forEach(function(a){ a.addEventListener('click',function(){ document.getElementById('inqType').value='Developer — new app / website'; }); });
+
+  // Contact details: never written out in the page source, so address-harvesting bots that scan the HTML find nothing.
+  // They're stored reversed and base64-encoded, and only decoded when a visitor taps a button.
+  var C={phone:'ODI4NjkwMzQ1OTEr', email:'bW9jLmtvb2x0dW9AZWlubmF2b2lnbg=='};
+  function contact(k){ return atob(C[k]).split('').reverse().join(''); }
+  function prettyPhone(p){ var d=p.replace(/[^0-9]/g,'').slice(-10); return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6); }
+  var reachOut=document.getElementById('reachOut');
+  document.querySelectorAll('[data-reveal]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-reveal'), v=contact(k), a=document.createElement('a');
+      a.href=(k==='phone'?'tel:':'mailto:')+v; a.textContent=k==='phone'?prettyPhone(v):v;
+      reachOut.textContent=(k==='phone'?'Call or text: ':'Email: '); reachOut.appendChild(a);
+    });
+  });
+  function message(){ var t=out.textContent; return (!t||t.indexOf('will appear')!==-1)?build():t; }
+  document.getElementById('textMsg').addEventListener('click',function(){
+    location.href='sms:'+contact('phone')+'?&body='+encodeURIComponent(message());
+    status.textContent='Opening your messages app…';
+  });
+  document.getElementById('emailMsg').addEventListener('click',function(){
+    var type=document.getElementById('inqType').value;
+    location.href='mailto:'+contact('email')+'?subject='+encodeURIComponent('Inquiry: '+type)+'&body='+encodeURIComponent(message());
+    status.textContent='Opening your email app…';
+  });
 })();
 </script>
 </body>

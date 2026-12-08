@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 </section>
 
 <section class="wrap" id="contact">
-  <div class="sec-head"><h2>Get in touch</h2><p>Tell me what you need — a pickup or a project. This builds a ready-to-send message: send it straight to me as a text or an email, or copy it into any chat.</p></div>
+  <div class="sec-head"><h2>Get in touch</h2><p>Tell me what you need — a pickup or a project. This builds a ready-to-send message: send it straight to me by email, or copy it into any chat.</p></div>
   <div class="form">
     <div class="form-grid">
       <div>
@@ -249,17 +249,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
       <div><label for="inqWeight">Approx. weight (kg, for pickups)</label><input id="inqWeight" type="number" min="0" step="0.5" placeholder="e.g. 8"></div>
       <div class="full"><label for="inqDetails">Details</label><textarea id="inqDetails" placeholder="Address / neighbourhood for a pickup, or a short description of the app or website you want built…"></textarea></div>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="btn btn-teal" id="buildMsg" type="button">Build my message</button><button class="btn btn-outline" id="copyMsg" type="button">Copy message</button><button class="btn btn-outline" id="textMsg" type="button">Send as text</button><button class="btn btn-outline" id="emailMsg" type="button">Send as email</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="btn btn-teal" id="buildMsg" type="button">Build my message</button><button class="btn btn-outline" id="copyMsg" type="button">Copy message</button><button class="btn btn-outline" id="emailMsg" type="button">Send as email</button></div>
     <div class="output" id="msgOutput">Your message will appear here…</div>
     <p id="copyStatus" style="font-size:13px;color:var(--muted);margin:8px 0 0"></p>
   </div>
 
   <div style="margin-top:18px" class="reach">
     <div style="font-size:32px" aria-hidden="true">📱</div>
-    <div><h3>Reach Giovanni directly</h3><p>Prefer to call, text or email? Tap to show my number or email address.</p>
+    <div><h3>Reach Giovanni directly</h3><p>Prefer to email? Tap to show my email address.</p>
       <p class="reach-out" id="reachOut" aria-live="polite"></p>
-      <noscript><p>Phone: nine five four, three zero nine, six eight two eight<br>Email: ngiovannie [at] outlook [dot] com</p></noscript></div>
-    <div class="reach-actions"><button class="btn btn-dark" type="button" data-reveal="phone">Show phone</button><button class="btn btn-dark" type="button" data-reveal="email">Show email</button></div>
+      <noscript><p>Email: ngiovannie [at] outlook [dot] com</p></noscript></div>
+    <div class="reach-actions"><button class="btn btn-dark" type="button" data-reveal="email">Show email</button></div>
   </div>
 </section>
 </main>
@@ -307,22 +307,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 
   // Contact details: never written out in the page source, so address-harvesting bots that scan the HTML find nothing.
   // They're stored reversed and base64-encoded, and only decoded when a visitor taps a button.
-  var C={phone:'ODI4NjkwMzQ1OTEr', email:'bW9jLmtvb2x0dW9AZWlubmF2b2lnbg=='};
+  var C={email:'bW9jLmtvb2x0dW9AZWlubmF2b2lnbg=='};
   function contact(k){ return atob(C[k]).split('').reverse().join(''); }
-  function prettyPhone(p){ var d=p.replace(/[^0-9]/g,'').slice(-10); return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6); }
   var reachOut=document.getElementById('reachOut');
   document.querySelectorAll('[data-reveal]').forEach(function(b){
     b.addEventListener('click',function(){
       var k=b.getAttribute('data-reveal'), v=contact(k), a=document.createElement('a');
-      a.href=(k==='phone'?'tel:':'mailto:')+v; a.textContent=k==='phone'?prettyPhone(v):v;
-      reachOut.textContent=(k==='phone'?'Call or text: ':'Email: '); reachOut.appendChild(a);
+      a.href='mailto:'+v; a.textContent=v;
+      reachOut.textContent='Email: '; reachOut.appendChild(a);
     });
   });
   function message(){ var t=out.textContent; return (!t||t.indexOf('will appear')!==-1)?build():t; }
-  document.getElementById('textMsg').addEventListener('click',function(){
-    location.href='sms:'+contact('phone')+'?&body='+encodeURIComponent(message());
-    status.textContent='Opening your messages app…';
-  });
   document.getElementById('emailMsg').addEventListener('click',function(){
     var type=document.getElementById('inqType').value;
     location.href='mailto:'+contact('email')+'?subject='+encodeURIComponent('Inquiry: '+type)+'&body='+encodeURIComponent(message());

@@ -16,7 +16,7 @@ There's no build step, no framework and no backend. It's plain HTML and CSS plus
 | Laundry service | How the personal pickup service works. |
 | Built by me | The pickup app (profiles, "on my way" updates, live map and ETA, 24-hour countdown) as proof of the dev work. |
 | Pricing | The four steps, and a **price estimator**: drag or type a weight to see the price (the $40 minimum applies under about 7.3 kg) and the return time. |
-| Contact | A **message builder**: pick a request type and fill in your details to get a ready-made message, then send it as a text or email or copy it into any chat. The phone and email are only revealed when a visitor taps a button, to keep them away from spam bots. |
+| Contact | A **message builder**: pick a request type and fill in your details to get a ready-made message, then send it by email or copy it into any chat. The email address is only revealed when a visitor taps a button, to keep them away from spam bots. |
 
 The page follows the visitor's light or dark mode setting and loads its fonts (Archivo, Public Sans) from Google Fonts.
 
